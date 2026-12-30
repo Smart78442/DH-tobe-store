@@ -10,7 +10,8 @@
     body { font-family: 'Tajawal', sans-serif; background-color: #FAF8F5; color: #1B2A4A; }
     .font-brand { font-family: 'Playfair Display', serif; }
     .font-editorial { font-family: 'Amiri', serif; }
-    .glass-gold { background: linear-gradient(135deg, rgba(198,167,94,0.18), rgba(27,42,74,0.92)); }
+    .glass-gold { background: linear-gradient(135deg, rgba(198,167,94,0.18), rgba(27,42,74,0.94)); }
+    .hero-fade { transition: opacity 0.6s ease, transform 0.8s ease; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#C6A75E]/30">
@@ -75,19 +76,24 @@
     <!-- 1. الصفحة الرئيسية بنسق أقسام متباينة -->
     <section id="page-home" class="space-y-14">
 
-      <!-- نسق أ: بانر افتتاحي سينمائي -->
-      <div class="rounded-[2rem] glass-gold text-[#FAF8F5] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#C6A75E]/40 shadow-2xl">
+      <!-- نسق أ: بانر افتتاحي بصور متحركة تلقائياً -->
+      <div
+        id="heroSlider"
+        onmouseenter="pauseHero(true)"
+        onmouseleave="pauseHero(false)"
+        class="rounded-[2rem] glass-gold text-[#FAF8F5] p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border border-[#C6A75E]/40 shadow-2xl"
+      >
         <div class="lg:col-span-7 space-y-5">
-          <span class="inline-flex items-center gap-2 bg-[#C6A75E]/20 text-[#E8D399] px-4 py-1.5 rounded-full text-xs font-bold border border-[#C6A75E]/40">
+          <span id="heroBadge" class="inline-flex items-center gap-2 bg-[#C6A75E]/20 text-[#E8D399] px-4 py-1.5 rounded-full text-xs font-bold border border-[#C6A75E]/40">
             مجموعة 2026 الحصرية • DINA &amp; HIBA
           </span>
-          <h1 class="text-3xl md:text-5xl font-bold leading-snug font-editorial">
+          <h1 id="heroTitle" class="text-3xl md:text-5xl font-bold leading-snug font-editorial">
             حضورٌ سودانيٌّ آسر، يُصاغ بهدوء الأزياء العالمية
           </h1>
-          <p class="text-[#E6DFD3] text-sm md:text-base leading-relaxed max-w-2xl">
+          <p id="heroDesc" class="text-[#E6DFD3] text-sm md:text-base leading-relaxed max-w-2xl">
             كل توب يروي حكاية قماش: توتال سويسري نقي، تطريز لندني رصين، وحرير ينساب بخفة لتمنحكِ إطلالةً لا تُنسى في المناسبات والسهرات.
           </p>
-          <div class="flex flex-wrap gap-3 pt-2">
+          <div class="flex flex-wrap items-center gap-3 pt-2">
             <button onclick="showPage('studio')" class="bg-[#C6A75E] text-[#1B2A4A] font-bold px-6 py-3 rounded-full text-sm cursor-pointer hover:bg-[#E8D399] transition">
               نسّقي إطلالتكِ الآن (خصم 15%)
             </button>
@@ -95,18 +101,33 @@
               استكشفي الأقسام
             </a>
           </div>
+
+          <!-- أدوات التحكم بالسلايدر -->
+          <div class="flex flex-wrap items-center gap-3 pt-3">
+            <button onclick="prevHero()" class="px-3.5 py-1.5 rounded-full border border-[#FAF8F5]/30 text-xs hover:bg-white/10 cursor-pointer">السابق</button>
+            <div id="heroDots" class="flex items-center gap-2"></div>
+            <button onclick="nextHero()" class="px-3.5 py-1.5 rounded-full border border-[#FAF8F5]/30 text-xs hover:bg-white/10 cursor-pointer">التالي</button>
+            <span id="heroStatus" class="text-[11px] text-[#E6DFD3]/80 mr-1">تبديل تلقائي نشط</span>
+          </div>
         </div>
 
         <div class="lg:col-span-5 relative">
-          <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80" alt="توب سوداني فاخر" class="w-full h-96 object-cover rounded-[1.5rem] border border-[#C6A75E]/50 shadow-xl" />
+          <div class="overflow-hidden rounded-[1.5rem] border border-[#C6A75E]/50 shadow-xl bg-[#121F38]">
+            <img
+              id="heroImage"
+              src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80"
+              alt="توب سوداني فاخر"
+              class="w-full h-96 object-cover object-top hero-fade"
+            />
+          </div>
           <div class="mt-4 lg:mt-0 lg:absolute lg:-bottom-5 lg:right-5 bg-[#FAF8F5] text-[#1B2A4A] px-5 py-3 rounded-2xl shadow-lg border border-[#E5DEC9] max-w-xs">
-            <p class="text-[11px] text-[#C6A75E] font-bold">قطعة الأسبوع</p>
-            <p class="text-sm font-bold">توب توتال سويسري — عاجي وذهبي</p>
+            <p id="heroCaptionTag" class="text-[11px] text-[#C6A75E] font-bold">قطعة الأسبوع</p>
+            <p id="heroCaptionText" class="text-sm font-bold">توب توتال سويسري — عاجي وذهبي</p>
           </div>
         </div>
       </div>
 
-      <!-- نسق ب: شبكة أقسام بنمط مجلة (كل قسم ببطاقة تعريفية مستقلة) -->
+      <!-- نسق ب: شبكة أقسام بنمط مجلة -->
       <div id="collectionsShowcase" class="space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -145,7 +166,7 @@
         </div>
       </div>
 
-      <!-- نسق ج: عرض المنتجات ببطاقات راسية أنيقة -->
+      <!-- نسق ج: عرض المنتجات -->
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
 
       <!-- نسق د: شريط تحريري عن الحِرفية -->
@@ -274,6 +295,84 @@
   </footer>
 
   <script>
+    const HERO_SLIDES = [
+      {
+        badge: 'مجموعة 2026 الحصرية • DINA & HIBA',
+        title: 'حضورٌ سودانيٌّ آسر، يُصاغ بهدوء الأزياء العالمية',
+        desc: 'كل توب يروي حكاية قماش: توتال سويسري نقي، تطريز لندني رصين، وحرير ينساب بخفة لتمنحكِ إطلالةً لا تُنسى في المناسبات والسهرات.',
+        tag: 'قطعة الأسبوع',
+        caption: 'توب توتال سويسري — عاجي وذهبي',
+        image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        badge: 'إصدار السهرات • ROYAL EDITION',
+        title: 'عمق العنابي والزمرد في ثيابٍ تليق بليالي العمر',
+        desc: 'تصاميم مختارة للأعراس والاستقبالات الكبرى، يسهل تنسيقها مع الحِجل الذهبي والطرح الحريرية بخصم باقة 15%.',
+        tag: 'إطلالة ملكية',
+        caption: 'توب لندني مطرّز — عنابي ملكي',
+        image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        badge: 'لمسات الختام • ATELIER ACCESSORIES',
+        title: 'تفاصيلٌ صغيرة تُكمل هيبة التوب من أول نظرة',
+        desc: 'حِجل سوداني بوزن مريح، بطانات حريرية ثابتة، وحقائب مخملية تمنح إطلالتكِ توازناً أنيقاً.',
+        tag: 'تنسيق متكامل',
+        caption: 'حِجل ذهبي وطرحة حرير — D&H',
+        image: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    let heroIndex = 0;
+    let heroPaused = false;
+    let heroTimer = null;
+
+    function renderHero(animate = true) {
+      const slide = HERO_SLIDES[heroIndex];
+      const img = document.getElementById('heroImage');
+      if (animate) img.style.opacity = '0.35';
+      setTimeout(() => {
+        document.getElementById('heroBadge').textContent = slide.badge;
+        document.getElementById('heroTitle').textContent = slide.title;
+        document.getElementById('heroDesc').textContent = slide.desc;
+        document.getElementById('heroCaptionTag').textContent = slide.tag;
+        document.getElementById('heroCaptionText').textContent = slide.caption;
+        img.src = slide.image;
+        img.alt = slide.caption;
+        img.style.opacity = '1';
+      }, animate ? 180 : 0);
+
+      document.getElementById('heroDots').innerHTML = HERO_SLIDES.map((_, i) => `
+        <button
+          onclick="goToHero(${i})"
+          aria-label="شريحة ${i + 1}"
+          class="h-2.5 rounded-full transition-all cursor-pointer ${i === heroIndex ? 'w-7 bg-[#C6A75E]' : 'w-2.5 bg-[#FAF8F5]/40 hover:bg-[#FAF8F5]/70'}"
+        ></button>
+      `).join('');
+    }
+
+    function goToHero(i) {
+      heroIndex = (i + HERO_SLIDES.length) % HERO_SLIDES.length;
+      renderHero(true);
+      restartHeroTimer();
+    }
+    function nextHero() { goToHero(heroIndex + 1); }
+    function prevHero() { goToHero(heroIndex - 1); }
+
+    function pauseHero(paused) {
+      heroPaused = paused;
+      document.getElementById('heroStatus').textContent = paused ? 'متوقف مؤقتاً' : 'تبديل تلقائي نشط';
+    }
+
+    function restartHeroTimer() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        if (!heroPaused) {
+          heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
+          renderHero(true);
+        }
+      }, 5000);
+    }
+
     const CURRENCIES = {
       SAR: { symbol: 'ر.س', rate: 1, prefix: false },
       USD: { symbol: '$', rate: 0.27, prefix: true },
@@ -327,7 +426,7 @@
       document.getElementById('productsGrid').innerHTML = list.length ? list.map(p => `
         <article class="bg-white border border-[#E5DEC9] rounded-[1.5rem] overflow-hidden flex flex-col hover:shadow-xl transition group">
           <div class="relative overflow-hidden">
-            <img src="${p.image}" alt="${p.name}" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500" />
+            <img src="${p.image}" alt="${p.name}" class="w-full h-72 object-cover object-top group-hover:scale-105 transition duration-500" />
             <span class="absolute top-3 right-3 bg-[#FAF8F5]/95 text-[#1B2A4A] text-[11px] font-bold px-3 py-1 rounded-full border border-[#E5DEC9]">${p.fabric || 'D&H'}</span>
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -419,6 +518,8 @@
     }
 
     function renderAll() { document.getElementById('currencySelect').value = currentCurrency; renderProducts(); renderStudio(); renderCart(); renderAdmin(); }
+    renderHero(false);
+    restartHeroTimer();
     renderAll();
   </script>
 </body>
