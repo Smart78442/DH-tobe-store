@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DINA & HIBA | دار دينا وهبة للثياب السودانية</title>
+  <title>DINA & HIBA | HOUSE OF SUDANESE TOUB</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Tajawal', sans-serif; background-color: #FAF8F5; color: #1B2A4A; }
     .font-brand { font-family: 'Playfair Display', serif; }
@@ -14,16 +14,13 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي للعملات والشحن -->
+  <!-- الشريط العلوي -->
   <div class="bg-[#1B2A4A] text-[#F5EFE6] text-xs py-2 px-4 border-b border-[#C6A75E]/30">
     <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center gap-2">
-        <span class="inline-block w-2 h-2 rounded-full bg-[#C6A75E] animate-pulse"></span>
-        <span>شحن عالمي: السعودية، الإمارات، السودان، بريطانيا، أوروبا وأمريكا</span>
-      </div>
+      <span>شحن عالمي: السعودية، الإمارات، السودان، بريطانيا، أوروبا وأمريكا</span>
       <div class="flex items-center gap-2">
         <span class="text-[#C6A75E]">العملة:</span>
-        <select id="currencySelect" onchange="changeCurrency(this.value)" class="bg-[#121F38] text-[#F5EFE6] border border-[#C6A75E]/50 rounded px-2 py-1 text-xs focus:outline-none cursor-pointer">
+        <select id="currencySelect" onchange="changeCurrency(this.value)" class="bg-[#121F38] text-[#F5EFE6] border border-[#C6A75E]/50 rounded px-2 py-1 text-xs cursor-pointer">
           <option value="SAR">السعودية (SAR)</option>
           <option value="USD">عالمي (USD)</option>
           <option value="AED">الإمارات (AED)</option>
@@ -35,62 +32,272 @@
     </div>
   </div>
 
-  <!-- الهيدر الرئيسي مع اللوغو المحدّث -->
+  <!-- الهيدر مع صورة اللوغو الفعلية -->
   <header class="sticky top-0 z-40 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#E5DEC9]">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-      
-      <!-- اللوغو والهوية البصرية المحدّثة -->
-      <button onclick="showPage('home')" class="flex items-center gap-3 text-right cursor-pointer group">
-        <!-- أيقونة الشعار / رسم المرأة والثوب المتداخل DH -->
-        <div class="w-12 h-12 flex items-center justify-center bg-[#1B2A4A] text-[#F5EFE6] rounded-xl shadow-md border border-[#C6A75E]/40 group-hover:bg-[#C6A75E] group-hover:text-[#1B2A4A] transition-all duration-300">
-          <span class="font-brand font-bold text-lg tracking-widest">DH</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="font-brand text-lg md:text-xl font-bold tracking-[0.15em] text-[#1B2A4A]">DINA &amp; HIBA</span>
-          <span class="text-[9px] md:text-[10px] tracking-[0.18em] text-[#C6A75E] font-medium uppercase">HOUSE OF SUDANESE TOUB</span>
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
+      <button onclick="showPage('home')" class="flex items-center gap-3 text-right cursor-pointer">
+        <img
+          src="./logo.jpg?v=2"
+          alt="DINA & HIBA - HOUSE OF SUDANESE TOUB"
+          onerror="this.onerror=null; this.src='./logo.png?v=2';"
+          class="h-14 w-auto object-contain rounded-lg"
+        />
+        <div class="leading-tight">
+          <div class="font-brand text-lg md:text-xl font-bold tracking-[0.14em] text-[#1B2A4A]">DINA &amp; HIBA</div>
+          <div class="text-[9px] md:text-[10px] tracking-[0.18em] text-[#8C7355] uppercase">HOUSE OF SUDANESE TOUB</div>
         </div>
       </button>
 
-      <!-- قائمة التنقل -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#1B2A4A]">
-        <button onclick="showPage('home')" id="nav-home" class="hover:text-[#C6A75E] transition-colors cursor-pointer font-bold border-b-2 border-transparent hover:border-[#C6A75E] pb-1">المتجر</button>
-        <button onclick="showPage('studio')" id="nav-studio" class="hover:text-[#C6A75E] transition-colors cursor-pointer font-bold border-b-2 border-transparent hover:border-[#C6A75E] pb-1">✨ استوديو تنسيق الإطلالة</button>
-        <button onclick="showPage('track')" id="nav-track" class="hover:text-[#C6A75E] transition-colors cursor-pointer font-bold border-b-2 border-transparent hover:border-[#C6A75E] pb-1">تتبع الطلب</button>
-        <button onclick="showPage('admin')" id="nav-admin" class="hover:text-[#C6A75E] transition-colors cursor-pointer font-bold border-b-2 border-transparent hover:border-[#C6A75E] pb-1">لوحة التحكم</button>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#1B2A4A]">
+        <button onclick="showPage('home')" class="hover:text-[#C6A75E] cursor-pointer">المتجر</button>
+        <button onclick="showPage('studio')" class="hover:text-[#C6A75E] cursor-pointer">استوديو تنسيق الإطلالة</button>
+        <button onclick="showPage('track')" class="hover:text-[#C6A75E] cursor-pointer">تتبع الطلب</button>
+        <button onclick="showPage('admin')" class="hover:text-[#C6A75E] cursor-pointer">لوحة التحكم</button>
       </nav>
 
-      <!-- زر السلة -->
-      <button onclick="toggleCart(true)" class="relative flex items-center gap-2 bg-[#1B2A4A] text-[#FAF8F5] px-5 py-2.5 rounded-full text-xs font-bold hover:bg-[#C6A75E] hover:text-[#1B2A4A] transition-all cursor-pointer shadow-md">
-        <span>حقيبة التسوق</span>
-        <span id="cartCount" class="bg-[#C6A75E] text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">0</span>
+      <button onclick="toggleCart(true)" class="flex items-center gap-2 bg-[#1B2A4A] text-[#FAF8F5] px-4 py-2 rounded-full text-xs font-bold hover:bg-[#C6A75E] hover:text-[#1B2A4A] transition cursor-pointer">
+        <span>السلة</span>
+        <span id="cartCount" class="bg-[#C6A75E] text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px]">0</span>
       </button>
     </div>
 
-    <!-- روابط الجوال -->
-    <div class="md:hidden flex justify-around border-t border-[#E5DEC9] py-2.5 text-xs bg-[#FAF8F5] font-medium text-[#1B2A4A]">
-      <button onclick="showPage('home')" class="hover:text-[#C6A75E]">المتجر</button>
-      <button onclick="showPage('studio')" class="text-[#C6A75E] font-bold">✨ استوديو الإطلالة</button>
-      <button onclick="showPage('track')" class="hover:text-[#C6A75E]">تتبع الطلب</button>
-      <button onclick="showPage('admin')" class="hover:text-[#C6A75E]">الإدارة</button>
+    <div class="md:hidden flex justify-around border-t border-[#E5DEC9] py-2 text-xs bg-[#FAF8F5] font-bold">
+      <button onclick="showPage('home')">المتجر</button>
+      <button onclick="showPage('studio')" class="text-[#8C7355]">استوديو الإطلالة</button>
+      <button onclick="showPage('track')">تتبع الطلب</button>
+      <button onclick="showPage('admin')">الإدارة</button>
     </div>
   </header>
 
-  <!-- المحتوى الرئيسي -->
+  <!-- المحتوى -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
-
-    <!-- 1. الصفحة الرئيسية / المتجر -->
     <section id="page-home" class="space-y-10">
-      <div class="rounded-2xl bg-[#1B2A4A] text-[#FAF8F5] p-8 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative border border-[#C6A75E]/30 shadow-xl">
-        <div class="space-y-5 max-w-xl z-10">
-          <div class="inline-flex items-center gap-2 bg-[#C6A75E]/20 text-[#C6A75E] px-3 py-1 rounded-full text-xs font-bold border border-[#C6A75E]/40">
-            👑 DINA &amp; HIBA — دار دينا وهبة للثياب السودانية
+      <div class="rounded-2xl bg-[#1B2A4A] text-[#FAF8F5] p-8 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8 border border-[#C6A75E]/30">
+        <div class="space-y-4 max-w-xl">
+          <div class="inline-block bg-[#C6A75E]/20 text-[#C6A75E] px-3 py-1 rounded-full text-xs font-bold border border-[#C6A75E]/40">
+            DINA &amp; HIBA — HOUSE OF SUDANESE TOUB
           </div>
-          <h1 class="text-3xl md:text-5xl font-bold leading-tight font-arabic-brand text-[#FAF8F5]">
+          <h1 class="text-3xl md:text-5xl font-bold leading-tight font-arabic-brand">
             التوب السوداني الأصيل بمقاييس براندات العالم
           </h1>
           <p class="text-[#D6CFC2] text-sm md:text-base leading-relaxed">
-            اكتشفي تشكيلة مختارة من الثياب السويسرية واللندنية والحريرية مع الإكسسوارات السودانية البحتة، وتسوّقي بعملتك المحلية مع شحن لجميع أنحاء العالم.
+            تشكيلة مختارة من الثياب السودانية والإكسسوارات مع تبديل العملات، استوديو تنسيق الإطلالة (خصم 15%)، تتبع الطلب، ولوحة التحكم.
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="showPage('studio')" class="bg-[#C6A75E] text-[#1B2A4A] font-bold px-6 py-3 rounded-xl text-sm hover:opacity-90 transition cursor-pointer shadow-lg">
-              جرّبي استوديو تنسيق الإطلالة (خصم 15% على
+            <button onclick="showPage('studio')" class="bg-[#C6A75E] text-[#1B2A4A] font-bold px-6 py-3 rounded-xl text-sm cursor-pointer">
+              استوديو تنسيق الإطلالة (خصم 15%)
+            </button>
+            <a href="#productsGrid" class="border border-[#FAF8F5]/40 text-[#FAF8F5] px-6 py-3 rounded-xl text-sm">
+              تصفّحي التشكيلة
+            </a>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80" alt="توب سوداني" class="w-full md:w-80 h-80 object-cover rounded-2xl border-2 border-[#C6A75E]/40" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DEC9] pb-4">
+        <h2 class="text-2xl font-bold text-[#1B2A4A]">التشكيلة المتاحة</h2>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterProducts('all')" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#1B2A4A] bg-[#1B2A4A] text-white cursor-pointer" data-cat="all">الكل</button>
+          <button onclick="filterProducts('tobe')" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#E5DEC9] bg-white cursor-pointer" data-cat="tobe">الثياب</button>
+          <button onclick="filterProducts('jewelry')" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#E5DEC9] bg-white cursor-pointer" data-cat="jewelry">الإكسسوارات</button>
+          <button onclick="filterProducts('scarf')" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#E5DEC9] bg-white cursor-pointer" data-cat="scarf">الطرح</button>
+          <button onclick="filterProducts('bag')" class="filter-btn px-4 py-1.5 rounded-full text-xs border border-[#E5DEC9] bg-white cursor-pointer" data-cat="bag">الحقائب</button>
+        </div>
+      </div>
+
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="page-studio" class="hidden space-y-6">
+      <div class="bg-white border border-[#E5DEC9] rounded-2xl p-6 flex flex-wrap justify-between items-center gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-[#1B2A4A]">استوديو تنسيق الإطلالة السودانية</h2>
+          <p class="text-sm text-[#6B6258]">اختاري توباً + قطعة إضافية لتحصلي على خصم 15%.</p>
+        </div>
+        <div class="bg-[#FAF8F5] border border-[#E5DEC9] rounded-xl px-5 py-3">
+          <p class="text-xs text-[#6B6258]">الإجمالي</p>
+          <p id="studioTotal" class="text-xl font-bold">0 ر.س</p>
+          <p id="studioDiscountBadge" class="text-[11px] text-emerald-700 font-bold hidden">خصم 15% مطبّق ✓</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="space-y-3"><h3 class="font-bold">1. اختاري التوب</h3><div id="studioTobes" class="space-y-3"></div></div>
+        <div class="space-y-3"><h3 class="font-bold">2. أضيفي الإكسسوار</h3><div id="studioAccessories" class="space-y-3"></div></div>
+        <div class="bg-white border border-[#E5DEC9] rounded-2xl p-6 h-fit space-y-4">
+          <h3 class="font-bold">الملخص</h3>
+          <div id="studioSummary" class="text-sm text-[#6B6258] space-y-2">لم يتم الاختيار بعد.</div>
+          <button onclick="addBundleToCart()" class="w-full bg-[#1B2A4A] text-white py-3 rounded-xl text-sm font-bold cursor-pointer">إضافة الباقة للسلة</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-track" class="hidden max-w-2xl mx-auto space-y-6">
+      <h2 class="text-2xl font-bold text-center">تتبع الطلب</h2>
+      <div class="flex gap-2">
+        <input id="trackInput" type="text" placeholder="مثال: DH-1001" class="flex-1 bg-white border border-[#E5DEC9] rounded-xl px-4 py-3 text-sm" />
+        <button onclick="trackOrder()" class="bg-[#1B2A4A] text-white px-6 py-3 rounded-xl text-sm font-bold cursor-pointer">بحث</button>
+      </div>
+      <div id="trackResult" class="hidden bg-white border border-[#E5DEC9] rounded-2xl p-6 space-y-4"></div>
+    </section>
+
+    <section id="page-admin" class="hidden space-y-6">
+      <h2 class="text-2xl font-bold">لوحة التحكم</h2>
+      <div class="flex gap-4">
+        <div class="bg-white border border-[#E5DEC9] rounded-xl px-4 py-2">المنتجات: <strong id="adminProductCount">0</strong></div>
+        <div class="bg-white border border-[#E5DEC9] rounded-xl px-4 py-2">الطلبات: <strong id="adminOrderCount">0</strong></div>
+      </div>
+      <div class="bg-white border border-[#E5DEC9] rounded-2xl p-6 overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="border-b border-[#E5DEC9] text-[#6B6258]">
+            <tr><th class="py-2 px-3">الطلب</th><th class="py-2 px-3">العميلة</th><th class="py-2 px-3">المدينة</th><th class="py-2 px-3">الإجمالي</th><th class="py-2 px-3">الحالة</th></tr>
+          </thead>
+          <tbody id="adminOrdersTable" class="divide-y divide-[#F0EAE0]"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- السلة -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute left-0 top-0 h-full w-full max-w-md bg-[#FAF8F5] shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-[#E5DEC9] flex justify-between items-center">
+        <h3 class="font-bold text-lg">السلة</h3>
+        <button onclick="toggleCart(false)" class="text-sm cursor-pointer">إغلاق ✕</button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-5 border-t border-[#E5DEC9] bg-white space-y-3">
+        <div class="flex justify-between font-bold"><span>الإجمالي:</span><span id="cartTotal">0 ر.س</span></div>
+        <input id="custName" type="text" placeholder="اسم العميلة" class="w-full border border-[#E5DEC9] rounded-lg px-3 py-2 text-sm" />
+        <input id="custCity" type="text" placeholder="المدينة / الدولة" class="w-full border border-[#E5DEC9] rounded-lg px-3 py-2 text-sm" />
+        <button onclick="checkout()" class="w-full bg-[#1B2A4A] text-white py-3 rounded-xl text-sm font-bold cursor-pointer">تأكيد الطلب</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#E5DEC9] bg-white py-8 text-center mt-12">
+    <img src="./logo.jpg?v=2" alt="DINA & HIBA" onerror="this.onerror=null; this.src='./logo.png?v=2';" class="h-16 w-auto mx-auto mb-2 object-contain" />
+    <p class="text-xs text-[#8C7355]">© 2026 DINA &amp; HIBA — HOUSE OF SUDANESE TOUB</p>
+  </footer>
+
+  <script>
+    const CURRENCIES = {
+      SAR: { symbol: 'ر.س', rate: 1, prefix: false },
+      USD: { symbol: '$', rate: 0.27, prefix: true },
+      AED: { symbol: 'د.إ', rate: 0.98, prefix: false },
+      SDG: { symbol: 'ج.س', rate: 640, prefix: false },
+      GBP: { symbol: '£', rate: 0.21, prefix: true },
+      EUR: { symbol: '€', rate: 0.25, prefix: true },
+    };
+    const STATUS_STEPS = ['تم استلام الطلب', 'قيد التجهيز', 'تم الشحن', 'تم التوصيل'];
+    let currentCurrency = localStorage.getItem('dh_currency') || 'SAR';
+    let currentFilter = 'all';
+    let products = JSON.parse(localStorage.getItem('dh_products')) || [
+      { id: 't1', name: 'توب توتال سويسري - عاجي وذهبي', category: 'tobe', priceSAR: 680, image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80' },
+      { id: 't2', name: 'توب لندني مطرّز - عنابي ملكي', category: 'tobe', priceSAR: 590, image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80' },
+      { id: 'a1', name: 'حِجل سوداني مطلي ذهب', category: 'jewelry', priceSAR: 220, image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80' },
+      { id: 'a2', name: 'طرحة وبطانة حرير', category: 'scarf', priceSAR: 95, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80' },
+      { id: 'a3', name: 'حقيبة سهرة مخملية', category: 'bag', priceSAR: 185, image: 'https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=800&q=80' },
+    ];
+    let cart = JSON.parse(localStorage.getItem('dh_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('dh_orders')) || [
+      { id: 'DH-1001', customer: 'أميرة محمد', city: 'الرياض', totalSAR: 900, status: 1 },
+    ];
+    let studioTobe = null, studioAccs = [];
+
+    const formatPrice = (sar) => {
+      const c = CURRENCIES[currentCurrency], val = sar * c.rate;
+      const num = currentCurrency === 'SDG' ? Math.round(val).toLocaleString('en-US') : val.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      return c.prefix ? `${c.symbol}${num}` : `${num} ${c.symbol}`;
+    };
+    const changeCurrency = (code) => { currentCurrency = code; localStorage.setItem('dh_currency', code); renderAll(); };
+    const showPage = (page) => { ['home', 'studio', 'track', 'admin'].forEach(p => document.getElementById('page-' + p).classList.toggle('hidden', p !== page)); renderAll(); };
+    const filterProducts = (cat) => { currentFilter = cat; renderProducts(); };
+
+    function renderProducts() {
+      const list = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+      document.getElementById('productsGrid').innerHTML = list.map(p => `
+        <div class="bg-white border border-[#E5DEC9] rounded-2xl overflow-hidden flex flex-col">
+          <img src="${p.image}" class="w-full h-60 object-cover" />
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <h3 class="font-bold text-[#1B2A4A]">${p.name}</h3>
+            <div class="flex justify-between items-center pt-2 border-t border-[#F0EAE0]">
+              <span class="font-bold">${formatPrice(p.priceSAR)}</span>
+              <button onclick="addToCart('${p.id}')" class="bg-[#1B2A4A] text-white px-4 py-2 rounded-lg text-xs font-bold cursor-pointer">أضيفي للسلة</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStudio() {
+      const tobes = products.filter(p => p.category === 'tobe');
+      const accs = products.filter(p => p.category !== 'tobe');
+      document.getElementById('studioTobes').innerHTML = tobes.map(p => `<button onclick="studioTobe='${p.id}'; renderStudio()" class="w-full text-right p-3 rounded-xl border cursor-pointer ${studioTobe === p.id ? 'border-[#C6A75E] bg-[#FAF3E3]' : 'border-[#E5DEC9] bg-white'}">${p.name} — ${formatPrice(p.priceSAR)}</button>`).join('');
+      document.getElementById('studioAccessories').innerHTML = accs.map(p => {
+        const sel = studioAccs.includes(p.id);
+        return `<button onclick="studioAccs = studioAccs.includes('${p.id}') ? studioAccs.filter(x=>x!=='${p.id}') : [...studioAccs,'${p.id}']; renderStudio()" class="w-full text-right p-3 rounded-xl border cursor-pointer ${sel ? 'border-[#C6A75E] bg-[#FAF3E3]' : 'border-[#E5DEC9] bg-white'}">${p.name} — ${formatPrice(p.priceSAR)}</button>`;
+      }).join('');
+      let sum = 0;
+      if (studioTobe) sum += (products.find(p => p.id === studioTobe)?.priceSAR || 0);
+      studioAccs.forEach(id => sum += (products.find(p => p.id === id)?.priceSAR || 0));
+      const disc = studioTobe && studioAccs.length > 0;
+      document.getElementById('studioTotal').textContent = formatPrice(disc ? sum * 0.85 : sum);
+      document.getElementById('studioDiscountBadge').classList.toggle('hidden', !disc);
+      document.getElementById('studioSummary').textContent = `${studioTobe ? 'توب مختار' : 'لم يُختر توب'} + ${studioAccs.length} إكسسوار`;
+    }
+
+    function addBundleToCart() {
+      const mult = (studioTobe && studioAccs.length > 0) ? 0.85 : 1;
+      if (studioTobe) addToCart(studioTobe, mult);
+      studioAccs.forEach(id => addToCart(id, mult));
+      studioTobe = null; studioAccs = []; renderStudio(); toggleCart(true);
+    }
+
+    function addToCart(id, mult = 1) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      cart.push({ uid: Date.now() + Math.random(), name: p.name, priceSAR: p.priceSAR * mult, image: p.image });
+      localStorage.setItem('dh_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('cartTotal').textContent = formatPrice(cart.reduce((s, i) => s + i.priceSAR, 0));
+      document.getElementById('cartItems').innerHTML = cart.length
+        ? cart.map((i, idx) => `<div class="flex justify-between items-center bg-white border border-[#E5DEC9] rounded-xl p-3 text-sm"><span>${i.name}</span><button onclick="cart.splice(${idx},1);localStorage.setItem('dh_cart',JSON.stringify(cart));renderCart()" class="text-red-600 cursor-pointer">حذف</button></div>`).join('')
+        : '<p class="text-center text-sm text-[#8C7355]">السلة فارغة</p>';
+    }
+
+    function toggleCart(open) { document.getElementById('cartDrawer').classList.toggle('hidden', !open); }
+
+    function checkout() {
+      if (!cart.length) return alert('السلة فارغة');
+      const id = 'DH-' + Math.floor(1002 + Math.random() * 8999);
+      orders.unshift({ id, customer: document.getElementById('custName').value || 'عميلة', city: document.getElementById('custCity').value || 'غير محدد', totalSAR: cart.reduce((s, i) => s + i.priceSAR, 0), status: 0 });
+      localStorage.setItem('dh_orders', JSON.stringify(orders));
+      cart = []; localStorage.setItem('dh_cart', '[]'); toggleCart(false); renderAll();
+      alert('تم الطلب! رقم التتبع: ' + id);
+    }
+
+    function trackOrder() {
+      const q = document.getElementById('trackInput').value.trim().toUpperCase();
+      const o = orders.find(x => x.id.toUpperCase() === q);
+      const box = document.getElementById('trackResult');
+      box.classList.remove('hidden');
+      box.innerHTML = o ? `<p class="font-bold">${o.id} — ${STATUS_STEPS[o.status]} — ${formatPrice(o.totalSAR)}</p>` : '<p class="text-red-600">الطلب غير موجود</p>';
+    }
+
+    function renderAdmin() {
+      document.getElementById('adminProductCount').textContent = products.length;
+      document.getElementById('adminOrderCount').textContent = orders.length;
+      document.getElementById('adminOrdersTable').innerHTML = orders.map((o, i) => `<tr><td class="py-2 px-3 font-bold">${o.id}</td><td class="py-2 px-3">${o.customer}</td><td class="py-2 px-3">${o.city}</td><td class="py-2 px-3">${formatPrice(o.totalSAR)}</td><td class="py-2 px-3"><select onchange="orders[${i}].status=Number(this.value);localStorage.setItem('dh_orders',JSON.stringify(orders));renderAdmin()" class="border rounded px-2 py-1 text-xs">${STATUS_STEPS.map((s, idx) => `<option value="${idx}" ${o.status === idx ? 'selected' : ''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+    }
+
+    function renderAll() { document.getElementById('currencySelect').value = currentCurrency; renderProducts(); renderStudio(); renderCart(); renderAdmin(); }
+    renderAll();
+  </script>
+</body>
+</html>
